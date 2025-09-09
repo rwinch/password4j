@@ -18,6 +18,7 @@ package com.password4j;
 
 import com.password4j.types.Bcrypt;
 
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.Objects;
@@ -833,7 +834,9 @@ public class BcryptFunction extends AbstractHashingFunction
      */
     protected boolean internalCheck(byte[] plainTextPasswordAsBytes, byte[] hashed)
     {
-        return equalsNoEarlyReturn(hashed, hash(plainTextPasswordAsBytes, hashed).getResultAsBytes());
+        BcryptFunction delegate = BcryptFunction.getInstanceFromHash(
+                new String(hashed, StandardCharsets.UTF_8));
+        return equalsNoEarlyReturn(hashed, delegate.hash(plainTextPasswordAsBytes, hashed).getResultAsBytes());
     }
 
 }

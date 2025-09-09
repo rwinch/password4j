@@ -637,4 +637,29 @@ public class BcryptFunctionTest
         PropertyReader.properties = oldProps;
     }
 
+    @Test
+    public void checkWhenDifferentSettings() {
+        HashingFunction hasFn = BcryptFunction.getInstance(11);
+
+        String user1Password = "password";
+
+        Hash user1Hash = hasFn.hash(user1Password);
+
+        // user1Hash is stored to database
+
+        // we decide to upgrade security settings
+        hasFn = BcryptFunction.getInstance(12);
+
+        String user2Password = "password";
+
+        Hash user2Hash = hasFn.hash(user2Password);
+
+        // user1Hash is stored to database
+
+        // Support validating both user1Hash and user2Hash
+
+        Assert.assertTrue(hasFn.check(user1Password, user1Hash.getResult()));
+        Assert.assertTrue(hasFn.check(user2Password, user2Hash.getResult()));
+    }
+
 }
